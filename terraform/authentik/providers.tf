@@ -238,7 +238,8 @@ resource "authentik_provider_proxy" "utilities" {
   invalidation_flow   = data.authentik_flow.default_provider_invalidation.id
 
   # Sign-in endpoints and static assets are handled by the app itself.
-  skip_path_regex = "/api/submit_signin\n/signin\n/static/.*"
+  # Review booking links are public so incoming members can book without an account.
+  skip_path_regex = "/api/submit_signin\n/signin\n/static/.*\n^/review-booking/[A-Za-z0-9_-]+$"
 
   internal_host_ssl_validation = false
   intercept_header_auth        = true
